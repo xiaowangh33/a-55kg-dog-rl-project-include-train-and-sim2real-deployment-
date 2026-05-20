@@ -1,0 +1,328 @@
+<!--
+  MuJoCo MJCF model converted from dog_4.3.urdf
+  Robot: dog_3_24 (Mydog quadruped)
+
+  Joint order (matches URDF / policy / hardware):
+    0  FL_HipX   1  FL_HipY   2  FL_Knee
+    3  FR_HipX   4  FR_HipY   5  FR_Knee
+    6  HL_HipX   7  HL_HipY   8  HL_Knee
+    9  HR_HipX  10  HR_HipY  11  HR_Knee
+
+  Sensor layout (sensordata indices):
+    [0-3]   touch  (FL, FR, HL, HR feet)
+    [4-15]  jointpos (12 joints in order above)
+    [16-18] accelerometer (body frame)
+    [19-21] gyroscope     (body frame)
+-->
+<mujoco model="dog_4_3">
+
+  <compiler angle="radian" meshdir="meshes" fusestatic="false" autolimits="true"/>
+
+  <option timestep="0.001" gravity="0 0 -9.81"/>
+
+  <default>
+    <joint damping="0" armature="0.02"/>
+    <geom condim="3" friction="1.0 0.005 0.001" solref="0.005 1"/>
+    <default class="visual">
+      <geom contype="0" conaffinity="0" group="0" density="0"/>
+    </default>
+    <default class="collision">
+      <geom group="1" contype="1" conaffinity="1" rgba="0.5 0.5 0.5 0.3"/>
+    </default>
+    <site size="0.005" rgba="1 0 0 0.5"/>
+  </default>
+
+  <!-- ======================== Assets ======================== -->
+  <asset>
+    <texture type="2d" name="grid" builtin="checker" width="512" height="512"
+             rgb1="0.9 0.9 0.9" rgb2="0.8 0.8 0.8"/>
+    <material name="grid_mat" texture="grid" texrepeat="8 8" texuniform="true"/>
+
+    <mesh name="TORSO"    file="TORSO.STL"/>
+    <mesh name="FL_HIP"   file="FL_HIP.STL"/>
+    <mesh name="FL_THIGH" file="FL_THIGH.STL"/>
+    <mesh name="FL_SHANK" file="FL_SHANK.STL"/>
+    <mesh name="FL_FOOT"  file="FL_FOOT.STL"/>
+    <mesh name="FR_HIP"   file="FR_HIP.STL"/>
+    <mesh name="FR_THIGH" file="FR_THIGH.STL"/>
+    <mesh name="FR_SHANK" file="FR_SHANK.STL"/>
+    <mesh name="FR_FOOT"  file="FR_FOOT.STL"/>
+    <mesh name="HL_HIP"   file="HL_HIP.STL"/>
+    <mesh name="HL_THIGH" file="HL_THIGH.STL"/>
+    <mesh name="HL_SHANK" file="HL_SHANK.STL"/>
+    <mesh name="HL_FOOT"  file="HL_FOOT.STL"/>
+    <mesh name="HR_HIP"   file="HR_HIP.STL"/>
+    <mesh name="HR_THIGH" file="HR_THIGH.STL"/>
+    <mesh name="HR_SHANK" file="HR_SHANK.STL"/>
+    <mesh name="HR_FOOT"  file="HR_FOOT.STL"/>
+  </asset>
+
+  <!-- ======================== World ======================== -->
+  <worldbody>
+    <light directional="true" diffuse="0.8 0.8 0.8" specular="0.3 0.3 0.3"
+           pos="0 0 5" dir="0 0 -1"/>
+    <geom name="floor" type="plane" size="50 50 0.1" material="grid_mat"
+          condim="3" friction="1.0 0.005 0.001"/>
+
+    <!-- ==================== TORSO (base) ==================== -->
+    <!--body name="TORSO" pos="0 0 0.4">
+      <freejoint name="root"/>
+      <inertial pos="0.012554 0.00193 -0.011031" mass="14.856"
+                diaginertia="0.194577512 0.531606635 0.679127073"/-->
+    <body name="TORSO" pos="0 0 0.4">
+      <freejoint name="root"/>
+      <inertial
+        pos="0.017497 0.000294 -0.005856"
+        mass="10.147"
+        fullinertia="0.121521862 0.455208245 0.535420828 0.000440759 0.006483925 0.000849096"/>
+      <geom class="visual" type="mesh" mesh="TORSO"
+            rgba="0.659 0.620 0.561 1"/>
+      <geom class="collision" type="box" size="0.25 0.16 0.07"
+            pos="0.0 0 -0.01"/>
+      <geom class="collision" type="box" size="0.415 0.09 0.08"
+            pos="0.01 0 -0.02"/>
+      <site name="imu_site" pos="0 0 0"/>
+
+      <!-- ============== Front Left Leg ============== -->
+      <body name="FL_HIP" pos="0.25527 0.098563 -0.012884">
+        <joint name="FL_HipX_joint" type="hinge" axis="1 0 0"
+               range="-0.6 1.178"/>
+        <inertial pos="0.081953 -0.011838 0.000414" mass="2.080"
+                  diaginertia="0.003106511 0.004627466 0.003884074"/>
+        <geom class="visual" type="mesh" mesh="FL_HIP"
+              rgba="0.753 0.753 0.753 1"/>
+
+        <body name="FL_THIGH" pos="0.088 0.1295 0"
+              quat="0.99549 0 -0.09489 0">
+          <joint name="FL_HipY_joint" type="hinge" axis="0 1 0"
+                 range="-3.21 0.96"/>
+          <inertial pos="-0.017535 -0.034616 0.025884" mass="3.847"
+                    diaginertia="0.023910745 0.031834100 0.017352578"/>
+          <geom class="visual" type="mesh" mesh="FL_THIGH"
+                rgba="0.659 0.620 0.561 1"/>
+          <geom class="collision" type="cylinder"
+                size="0.07 0.06"
+                pos="0.0 -0.04 0.0" quat="0.70711 0.70711 0 0"/>
+          <geom class="collision" type="box"
+                size="0.03 0.0225 0.1325"
+                pos="-0.1 0.03 0.16" quat="0.93937 0 -0.34290 0"/>
+
+          <body name="FL_SHANK" pos="-0.19284 0.0355 0.22981">
+            <joint name="FL_Knee_joint" type="hinge" axis="0 1 0"
+                   range="0 2.1"/>
+            <inertial pos="0.070835 -0.020021 -0.13489" mass="0.51633"
+                      fullinertia="0.0044167 0.0054818 0.001159 0 0.0021057 0"/>
+            <geom class="visual" type="mesh" mesh="FL_SHANK"
+                  rgba="0.898 0.918 0.929 1"/>
+            <geom class="collision" type="box"
+                  size="0.02 0.0225 0.15"
+                  pos="0.02 0 -0.10" quat="0.95534 0 -0.29552 0"/>
+
+            <!-- FL_FOOT (fixed to SHANK via FL_Ankle) -->
+            <body name="FL_FOOT" pos="0.10759 -0.02 -0.2787">
+              <inertial pos="0.0018159 0 0.006384" mass="0.12761"
+                        diaginertia="5.0257e-05 4.9122e-05 4.9384e-05"/>
+              <geom class="visual" type="mesh" mesh="FL_FOOT"
+                    rgba="0.298 0.298 0.298 1"/>
+              <geom class="collision" type="sphere" size="0.03"
+                    pos="0.004 0 0.008" friction="1.0 0.005 0.001"/>
+              <site name="FL_foot_site" pos="0.004 0 0.008"/>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <!-- ============== Front Right Leg ============== -->
+      <body name="FR_HIP" pos="0.25527 -0.091437 -0.012884">
+        <joint name="FR_HipX_joint" type="hinge" axis="1 0 0"
+               range="-1.178 0.6"/>
+        <inertial pos="0.081953 0.011838 0.000414" mass="2.080"
+                  diaginertia="0.003106511 0.004627466 0.003884074"/>
+        <geom class="visual" type="mesh" mesh="FR_HIP"
+              rgba="0.753 0.753 0.753 1"/>
+
+        <body name="FR_THIGH" pos="0.088 -0.1295 0"
+              quat="0.99549 0 -0.09489 0">
+          <joint name="FR_HipY_joint" type="hinge" axis="0 1 0"
+                 range="-2.67 1.51"/>
+          <inertial pos="-0.017535 0.034616 0.025884" mass="3.847"
+                    diaginertia="0.023910745 0.031834100 0.017352578"/>
+          <geom class="visual" type="mesh" mesh="FR_THIGH"
+                rgba="0.659 0.620 0.561 1"/>
+          <geom class="collision" type="cylinder"
+                size="0.07 0.06"
+                pos="0.0 0.04 0.0" quat="0.70711 0.70711 0 0"/>
+          <geom class="collision" type="box"
+                size="0.03 0.0225 0.1325"
+                pos="-0.1 -0.03 0.16" quat="0.93937 0 -0.34290 0"/>
+
+          <body name="FR_SHANK" pos="-0.19284 -0.0355 0.22981">
+            <joint name="FR_Knee_joint" type="hinge" axis="0 1 0"
+                   range="0 2.1"/>
+            <inertial pos="0.070835 0.020021 -0.13489" mass="0.51633"
+                      fullinertia="0.0044167 0.0054818 0.001159 0 0.0021057 0"/>
+            <geom class="visual" type="mesh" mesh="FR_SHANK"
+                  rgba="0.898 0.918 0.929 1"/>
+            <geom class="collision" type="box"
+                  size="0.02 0.0225 0.15"
+                  pos="0.02 0 -0.10" quat="0.95534 0 -0.29552 0"/>
+
+            <!-- FR_FOOT (fixed to SHANK via FR_Ankle) -->
+            <body name="FR_FOOT" pos="0.10759 0.02 -0.27870">
+              <inertial pos="0.0018159 0 0.006384" mass="0.12761"
+                        fullinertia="5.0257e-05 4.9122e-05 4.9384e-05 0 2.7423e-06 0"/>
+              <geom class="visual" type="mesh" mesh="FR_FOOT"
+                    rgba="0.298 0.298 0.298 1"/>
+              <geom class="collision" type="sphere" size="0.03"
+                    pos="0.004 0 0.008" friction="1.0 0.005 0.001"/>
+              <site name="FR_foot_site" pos="0.004 0 0.008"/>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <!-- ============== Hind Left Leg ============== -->
+      <body name="HL_HIP" pos="-0.23473 0.098563 -0.012884">
+        <joint name="HL_HipX_joint" type="hinge" axis="1 0 0"
+               range="-0.6 1.178"/>
+        <inertial pos="-0.081953 -0.011838 0.000414" mass="2.080"
+                  diaginertia="0.003106511 0.004627466 0.003884074"/>
+        <geom class="visual" type="mesh" mesh="HL_HIP"
+              rgba="0.753 0.753 0.753 1"/>
+
+        <body name="HL_THIGH" pos="-0.088 0.1295 0"
+              quat="0.99549 0 -0.09489 0">
+          <joint name="HL_HipY_joint" type="hinge" axis="0 1 0"
+                 range="-3.21 0.96"/>
+          <inertial pos="-0.017535 -0.034616 0.025884" mass="3.847"
+                    diaginertia="0.023910745 0.031834100 0.017352578"/>
+          <geom class="visual" type="mesh" mesh="HL_THIGH"
+                rgba="0.659 0.620 0.561 1"/>
+          <geom class="collision" type="cylinder"
+                size="0.07 0.06"
+                pos="0.0 -0.04 0.0" quat="0.70711 0.70711 0 0"/>
+          <geom class="collision" type="box"
+                size="0.03 0.0225 0.1325"
+                pos="-0.1 0.03 0.16" quat="0.93937 0 -0.34290 0"/>
+
+          <body name="HL_SHANK" pos="-0.19284 0.0355 0.22981">
+            <joint name="HL_Knee_joint" type="hinge" axis="0 1 0"
+                   range="0 2.1"/>
+            <inertial pos="0.070835 -0.020021 -0.13489" mass="0.51633"
+                      fullinertia="0.0044167 0.0054818 0.001159 0 0.0021057 0"/>
+            <geom class="visual" type="mesh" mesh="HL_SHANK"
+                  rgba="0.898 0.918 0.929 1"/>
+            <geom class="collision" type="box"
+                  size="0.02 0.0225 0.15"
+                  pos="0.02 0 -0.10" quat="0.95534 0 -0.29552 0"/>
+
+            <!-- HL_FOOT (fixed to SHANK via HL_Ankle) -->
+            <body name="HL_FOOT" pos="0.10759 -0.02 -0.27870">
+              <inertial pos="0.0018159 0 0.006384" mass="0.12761"
+                        fullinertia="5.0257e-05 4.9122e-05 4.9384e-05 0 2.7423e-06 0"/>
+              <geom class="visual" type="mesh" mesh="HL_FOOT"
+                    rgba="0.298 0.298 0.298 1"/>
+              <geom class="collision" type="sphere" size="0.03"
+                    pos="0.004 0 0.008" friction="1.0 0.005 0.001"/>
+              <site name="HL_foot_site" pos="0.004 0 0.008"/>
+            </body>
+          </body>
+        </body>
+      </body>
+
+      <!-- ============== Hind Right Leg ============== -->
+      <body name="HR_HIP" pos="-0.23473 -0.091437 -0.012884">
+        <joint name="HR_HipX_joint" type="hinge" axis="1 0 0"
+               range="-1.178 0.6"/>
+        <inertial pos="-0.081953 0.011838 0.000414" mass="2.080"
+                  diaginertia="0.003106511 0.004627466 0.003884074"/>
+        <geom class="visual" type="mesh" mesh="HR_HIP"
+              rgba="0.753 0.753 0.753 1"/>
+
+        <body name="HR_THIGH" pos="-0.088 -0.1295 0"
+              quat="0.99549 0 -0.09489 0">
+          <joint name="HR_HipY_joint" type="hinge" axis="0 1 0"
+                 range="-2.67 1.51"/>
+          <inertial pos="-0.017535 0.034616 0.025884" mass="3.847"
+                    diaginertia="0.023910745 0.031834100 0.017352578"/>
+          <geom class="visual" type="mesh" mesh="HR_THIGH"
+                rgba="0.792 0.820 0.933 1"/>
+          <geom class="collision" type="cylinder"
+                size="0.07 0.06"
+                pos="0.0 0.04 0.0" quat="0.70711 0.70711 0 0"/>
+          <geom class="collision" type="box"
+                size="0.03 0.0225 0.1325"
+                pos="-0.1 -0.03 0.16" quat="0.93937 0 -0.34290 0"/>
+
+          <body name="HR_SHANK" pos="-0.19284 -0.0355 0.22981">
+            <joint name="HR_Knee_joint" type="hinge" axis="0 1 0"
+                   range="0 2.1"/>
+            <inertial pos="0.070835 0.020021 -0.13489" mass="0.51633"
+                      fullinertia="0.0044167 0.0054818 0.001159 0 0.0021057 0"/>
+            <geom class="visual" type="mesh" mesh="HR_SHANK"
+                  rgba="0.898 0.918 0.929 1"/>
+            <geom class="collision" type="box"
+                  size="0.02 0.0225 0.15"
+                  pos="0.02 0 -0.10" quat="0.95534 0 -0.29552 0"/>
+
+            <!-- HR_FOOT (fixed to SHANK via HR_Ankle, note rpy="1.5708 0 0") -->
+            <body name="HR_FOOT" pos="0.10759 0.02 -0.2787"
+                  quat="0.70711 0.70711 0 0">
+              <inertial pos="0.0018159 0.006384 0" mass="0.12761"
+                        diaginertia="5.0257e-05 4.9384e-05 4.9122e-05"/>
+              <geom class="visual" type="mesh" mesh="HR_FOOT"
+                    rgba="0.298 0.298 0.298 1"/>
+              <geom class="collision" type="sphere" size="0.03"
+                    pos="0.004 0.008 0" friction="1.0 0.005 0.001"/>
+              <site name="HR_foot_site" pos="0.004 0.008 0"/>
+            </body>
+          </body>
+        </body>
+      </body>
+
+    </body><!-- /TORSO -->
+  </worldbody>
+
+  <!-- ======================== Actuators ======================== -->
+  <!-- motor: ctrl → joint torque (gear=1), clamped to URDF effort limits -->
+  <actuator>
+    <motor name="FL_HipX"  joint="FL_HipX_joint"  gear="1" forcerange="-84 84"/>
+    <motor name="FL_HipY"  joint="FL_HipY_joint"  gear="1" forcerange="-84 84"/>
+    <motor name="FL_Knee"  joint="FL_Knee_joint"   gear="1" forcerange="-180 180"/>
+    <motor name="FR_HipX"  joint="FR_HipX_joint"  gear="1" forcerange="-84 84"/>
+    <motor name="FR_HipY"  joint="FR_HipY_joint"  gear="1" forcerange="-84 84"/>
+    <motor name="FR_Knee"  joint="FR_Knee_joint"   gear="1" forcerange="-180 180"/>
+    <motor name="HL_HipX"  joint="HL_HipX_joint"  gear="1" forcerange="-84 84"/>
+    <motor name="HL_HipY"  joint="HL_HipY_joint"  gear="1" forcerange="-84 84"/>
+    <motor name="HL_Knee"  joint="HL_Knee_joint"   gear="1" forcerange="-180 180"/>
+    <motor name="HR_HipX"  joint="HR_HipX_joint"  gear="1" forcerange="-84 84"/>
+    <motor name="HR_HipY"  joint="HR_HipY_joint"  gear="1" forcerange="-84 84"/>
+    <motor name="HR_Knee"  joint="HR_Knee_joint"   gear="1" forcerange="-180 180"/>
+  </actuator>
+
+  <!-- ======================== Sensors ======================== -->
+  <!-- Layout: [0-3] touch, [4-15] jointpos, [16-18] accel, [19-21] gyro -->
+  <sensor>
+    <touch name="FL_touch" site="FL_foot_site"/>
+    <touch name="FR_touch" site="FR_foot_site"/>
+    <touch name="HL_touch" site="HL_foot_site"/>
+    <touch name="HR_touch" site="HR_foot_site"/>
+
+    <jointpos joint="FL_HipX_joint"/>
+    <jointpos joint="FL_HipY_joint"/>
+    <jointpos joint="FL_Knee_joint"/>
+    <jointpos joint="FR_HipX_joint"/>
+    <jointpos joint="FR_HipY_joint"/>
+    <jointpos joint="FR_Knee_joint"/>
+    <jointpos joint="HL_HipX_joint"/>
+    <jointpos joint="HL_HipY_joint"/>
+    <jointpos joint="HL_Knee_joint"/>
+    <jointpos joint="HR_HipX_joint"/>
+    <jointpos joint="HR_HipY_joint"/>
+    <jointpos joint="HR_Knee_joint"/>
+
+    <accelerometer name="imu_acc"  site="imu_site"/>
+    <gyro          name="imu_gyro" site="imu_site"/>
+  </sensor>
+
+</mujoco>

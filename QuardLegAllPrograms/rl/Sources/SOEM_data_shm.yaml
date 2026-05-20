@@ -1,0 +1,27 @@
+# float32,float64,int32,int64,uint32,uint64,uint8,char
+variables:
+  MOTOR_COUNT: [int32,12] 
+  SEMID_COUNT: [int32,1] # 需要的信号量数量（根据实际需要调整）
+types:
+  MOTOR_DATA:
+    #/* 状态 */
+    status_word: uint16
+    actual_position: int32
+    actual_torque: int16
+    mode_display: int8
+    control_word: uint16
+    mode_of_operation: int8
+    target_torque: int16
+    
+
+    cia402_state: uint8
+    enabled: uint8
+    fault: uint8
+
+  SOEM_MOTOR_DATA:
+    motor_data: MOTOR_DATA[MOTOR_COUNT]
+
+sharemem_type: SOEM_MOTOR_DATA # Name of the shared memory segment
+shm_lock_cnt: SEMID_COUNT # Number of semaphores to create for this shared memory segment
+#sharemem_name: arm_shm # 共享内存名称，不带/（可选，不指定则由程序根据文件名生成）
+

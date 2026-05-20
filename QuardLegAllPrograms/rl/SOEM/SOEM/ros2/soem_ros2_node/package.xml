@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>soem_ros2_node</name>
+  <version>0.1.0</version>
+  <description>ROS2 节点封装，基于 SOEM 的 CiA-402 伺服驱动控制示例。</description>
+  <maintainer email="sunflower@example.com">sunflower</maintainer>
+  <license>GPL-3.0-or-later</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
+

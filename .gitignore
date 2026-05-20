@@ -1,0 +1,31 @@
+# Build directories
+build/
+build_*/
+build_local/
+build_hw_fix/
+build_hw_test/
+build_reset/
+
+# Third-party binaries (too large)
+third_party/onnxruntime/
+third_party/mujoco/
+third_party/qpOASES/
+
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Logs
+logs/
+*.log
+MUJOCO_LOG.TXT
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
